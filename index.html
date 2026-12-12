@@ -1,1 +1,256 @@
-<h1>Blank HTML</h1>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pediatric pain medication doses</title>
+<style>
+:root {color-scheme:light; font: 17px/1.5 system-ui,sans-serif; background:#eef3f5; color:#16303a}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:900px; margin:auto; padding:40px 20px}
+header {border-bottom:3px solid #08726e; margin-bottom:22px}
+h1 {font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.12; margin:0}
+h2 {font-size:1.2rem; margin:0 0 14px}
+.results-heading {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px}
+.results-heading h2 {margin:0 auto 0 0}
+.results-heading button {font-size:.82rem; padding:5px 8px}
+.results-heading button:disabled {opacity:.55; cursor:default}
+#copy-status:empty {margin:0}
+p {margin:10px 0}
+.layout {display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+.card {background:white; border:1px solid #cad8dc; border-radius:14px; padding:20px}
+label {display:block; margin-top:14px; font-weight:650}
+input,select,button {font:inherit; border:1px solid #748e98; border-radius:7px; padding:8px 10px}
+input,select {width:100%; background:white; color:inherit}
+button {cursor:pointer; background:white; color:inherit}
+button[type=submit] {background:#08665f; border-color:#08665f; color:white; font-weight:700}
+@media (hover:hover) {
+  button:enabled:hover {background:#e5f4f2; border-color:#08665f}
+  button[type=submit]:enabled:hover {background:#074d49; border-color:#074d49}
+}
+button:enabled:active {background:#bde5df; border-color:#075e59; box-shadow:inset 0 2px 3px #16303a33}
+button[type=submit]:enabled:active {background:#063c39; border-color:#063c39}
+.results-heading button:enabled.copied {background:#08665f; border-color:#08665f; color:white}
+:focus-visible {outline:3px solid #166cb0; outline-offset:2px}
+.actions {display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.pair {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+fieldset {border:0; padding:0; margin:14px 0 0; min-width:0}
+legend {padding:0; font-weight:650}
+.pair label {margin-top:3px}
+.hint,footer {font-size:.88rem; color:#425861}
+dl {margin:0}
+dt {font-size:.9rem; color:#425861}
+dd {font-size:1.3rem; font-weight:700; margin:0 0 14px; font-variant-numeric:tabular-nums}
+#results {border:1px solid #cad8dc; border-radius:8px; padding:14px; cursor:text}
+#milestones {margin:0; padding-left:1.4rem}
+#error {color:#a01e1e}
+footer {margin-top:20px}
+a {color:#075e59}
+[hidden] {display:none!important}
+@media (max-width:680px) {.layout {grid-template-columns:1fr} main {padding-top:25px}}
+
+.calculator-shell {max-width:1112px;margin:auto}
+.calculator-shell > main {width:100%;min-width:0}
+.calculator-menu {margin:16px 20px 0;padding:14px;font-size:.9rem}
+.calculator-menu h2 {font-size:1rem;margin:0 0 6px}
+.calculator-menu ul {list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0}
+.calculator-menu a {display:block;padding:6px 8px;border-radius:5px}
+.calculator-menu a:hover {background:#e5f4f2}
+.calculator-menu a[aria-current=page] {background:#e5f4f2;font-weight:700}
+.last-updated {font-size:.82rem}
+@media (min-width:1024px) {
+  .calculator-shell {display:grid;grid-template-columns:minmax(0,1fr) 212px}
+  .calculator-shell > main {grid-column:1;grid-row:1}
+  .calculator-menu {grid-column:2;grid-row:1;align-self:start;margin:40px 20px 0 0}
+  .calculator-menu ul {display:block}
+}
+
+.choice {display:flex;align-items:baseline;gap:7px;font-size:.9rem;font-weight:500}
+.choice input {width:auto;flex:none;margin:0;accent-color:#075e59}
+.dose {color:#075e59;font-size:1.45rem;margin-bottom:7px}
+.dose-limit {margin-bottom:13px}
+.table-scroll {overflow-x:auto}
+.schedule {width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
+.schedule th,.schedule td {padding:6px;border-bottom:1px solid #d4e2e5}
+.schedule thead {background:#eef6f6}
+.schedule tbody th {white-space:nowrap}
+h3 {font-size:1rem;margin-bottom:6px}
+</style>
+<script defer src="../common-calc-files/v1/navigation.js?v=peds-pain-meds"></script>
+</head>
+<body>
+<div class="calculator-shell">
+<nav class="calculator-menu card" aria-label="Calculators"><h2>Calculators</h2><ul>
+<li><a href="https://glsmith7.github.io/adult-adhd-screen/">Adult ADHD screening</a></li>
+<li><a href="https://glsmith7.github.io/bmi/">Body mass index</a></li>
+<li><a href="https://glsmith7.github.io/framingham/">Framingham risk</a></li>
+<li><a href="https://glsmith7.github.io/HbA1c-interpretation/">HbA1c interpretation</a></li>
+<li><a href="https://glsmith7.github.io/eds/">hEDS criteria</a></li>
+<li><a href="https://glsmith7.github.io/kfre/">Kidney failure risk</a></li>
+<li><a href="https://glsmith7.github.io/peds-pain-meds/" aria-current="page">Pediatric pain medication doses</a></li>
+<li><a href="https://glsmith7.github.io/preg-calc/">Pregnancy dating</a></li>
+<li><a href="https://glsmith7.github.io/pots/">Serial blood pressure and heart rate tabulation.</a></li>
+</ul></nav>
+<main>
+<header><h1>Pediatric pain medication doses</h1><p>Weight-based oral acetaminophen and ibuprofen doses for children aged 6 months and older.</p></header>
+<div class="layout">
+<form class="card" id="calculator" autocomplete="off">
+<h2>Weight</h2>
+<label for="kg">Kilograms (kg)</label>
+<input id="kg" type="number" min="0" step="any" inputmode="decimal">
+<div class="pair">
+<div><label for="lb">Pounds (lb)</label><input id="lb" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="oz">Ounces (oz)</label><input id="oz" type="number" min="0" max="15" step="1" inputmode="numeric"></div>
+</div>
+<label class="choice"><input id="round" type="checkbox"> Round to the nearest 5 mg</label>
+<label class="choice"><input id="higher-cap" type="checkbox"> Clinician-directed adolescent dosing (ibuprofen cap 800 mg)</label>
+<p class="hint">The default ibuprofen cap for pediatric pain is 400 mg. Use the higher cap only under a clinician’s specific dosing instructions.</p>
+<div class="actions"><button type="submit">Calculate</button><button type="reset">Clear</button></div>
+<p id="error" role="status" hidden></p>
+</form>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">Results</h2>
+<div aria-live="polite">
+<p id="empty" class="hint">Enter a weight to calculate the doses.</p>
+<div id="results" hidden>
+<dl>
+<dt>Dose of acetaminophen every 4 hours as needed</dt><dd class="dose" id="acetaminophen"></dd>
+<dt>Acetaminophen limit in 24 hours</dt><dd class="hint dose-limit" id="acetaminophen-limit"></dd>
+<dt>Dose of ibuprofen every 6 hours as needed</dt><dd class="dose" id="ibuprofen"></dd>
+<dt>Ibuprofen limit in 24 hours</dt><dd class="hint dose-limit" id="ibuprofen-limit"></dd>
+</dl>
+<h3>First 12 hours when using both medicines</h3>
+<p class="hint">Use only as needed, counting from the first dose of both medicines. Include any doses already given when checking the 24-hour limits.</p>
+<p class="hint" id="schedule-limit" hidden>The example schedule exceeds a 24-hour limit at this weight and rounding setting.</p>
+<div class="table-scroll" id="schedule-view"><table class="schedule">
+<thead><tr><th scope="col">Time</th><th scope="col">Acetaminophen</th><th scope="col">Ibuprofen</th></tr></thead>
+<tbody id="schedule"></tbody>
+</table></div>
+</div>
+</div>
+</section>
+</div>
+<footer>
+<p>Check the product concentration before measuring a liquid dose. Count acetaminophen in combination products. Seek clinician guidance before giving ibuprofen to a child under 6 months or with dehydration, kidney disease, NSAID allergy, or active gastrointestinal bleeding.</p>
+<p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T02:36:16.338Z">Dec 11, 2026, 7:36 p.m. Mountain time</time></p>
+</footer>
+</main>
+</div>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const form = byId("calculator");
+const kgInput = byId("kg");
+const poundsInput = byId("lb");
+const ouncesInput = byId("oz");
+const kgPerOunce = 0.45359237 / 16;
+const schedule = [
+  [0, true, true],
+  [4, true, false],
+  [6, false, true],
+  [8, true, false],
+  [10, false, false],
+  [12, true, true]
+];
+let weight = NaN;
+
+function weightFromImperial(pounds, ounces) {
+  return (pounds * 16 + ounces) * kgPerOunce;
+}
+
+function weightToImperial(kg) {
+  const ounces = Math.round(kg / kgPerOunce);
+  return [Math.floor(ounces / 16), ounces % 16];
+}
+
+function syncWeight(source) {
+  if (source === kgInput) {
+    weight = source.validity.valid ? source.valueAsNumber : NaN;
+    const [lb, oz] = weight > 0 ? weightToImperial(weight) : ["", ""];
+    poundsInput.value = lb;
+    ouncesInput.value = oz;
+  } else {
+    weight = poundsInput.validity.valid && ouncesInput.validity.valid
+      ? weightFromImperial(Number(poundsInput.value), Number(ouncesInput.value))
+      : NaN;
+    kgInput.value = weight > 0 ? String(Number(weight.toFixed(4))) : "";
+  }
+}
+
+function calculateDoses(kg, increment, higherCap) {
+  const roundedDose = (rate, cap) => Math.min(cap, Math.round(Math.min(rate * kg, cap) / increment) * increment);
+  const acetaminophen = roundedDose(15, 1000);
+  const ibuprofenCap = higherCap ? 800 : 400;
+  const ibuprofen = roundedDose(10, ibuprofenCap);
+  const acetaminophenDaily = Math.floor(Math.min(75 * kg, 4000));
+  const ibuprofenDaily = Math.floor(Math.min(40 * kg, ibuprofenCap * 4));
+  return {acetaminophen, ibuprofen, acetaminophenDaily, ibuprofenDaily};
+}
+
+function doseLimit(dose, maxDaily, maxDoses) {
+  const count = Math.min(maxDoses, Math.floor(maxDaily / dose));
+  return maxDaily + " mg total, up to " + count + (count === 1 ? " dose" : " doses") + " at " + dose + " mg each";
+}
+
+function render() {
+  const invalidWeight = [kgInput, poundsInput, ouncesInput].some(field => !field.validity.valid);
+  const validWeight = !invalidWeight && Number.isFinite(weight) && weight > 0;
+  const doses = validWeight ? calculateDoses(weight, byId("round").checked ? 5 : 1, byId("higher-cap").checked) : null;
+  const validDose = doses && doses.acetaminophen > 0 && doses.ibuprofen > 0;
+  const error = byId("error");
+  error.textContent = invalidWeight ? "Use a non-negative weight and a whole number from 0 to 15 for ounces."
+    : validWeight && !validDose ? "This weight is too low for a nonzero dose at the selected rounding increment." : "";
+  error.hidden = !error.textContent;
+  byId("results").hidden = !validDose;
+  byId("empty").hidden = Boolean(validDose);
+  if (!validDose) return;
+  const {acetaminophen, ibuprofen, acetaminophenDaily, ibuprofenDaily} = doses;
+  byId("acetaminophen").textContent = acetaminophen + " mg";
+  byId("ibuprofen").textContent = ibuprofen + " mg";
+  byId("acetaminophen-limit").textContent = doseLimit(acetaminophen, acetaminophenDaily, 5);
+  byId("ibuprofen-limit").textContent = doseLimit(ibuprofen, ibuprofenDaily, 4);
+  const fitsDailyLimits = 4 * acetaminophen <= acetaminophenDaily && 3 * ibuprofen <= ibuprofenDaily;
+  byId("schedule-view").hidden = !fitsDailyLimits;
+  byId("schedule-limit").hidden = fitsDailyLimits;
+  if (!fitsDailyLimits) return;
+  byId("schedule").replaceChildren(...schedule.map(([hour, acet, ibu]) => {
+    const row = document.createElement("tr");
+    const time = document.createElement("th");
+    time.scope = "row";
+    time.textContent = hour + (hour === 0 ? " (start)" : " hours");
+    row.append(time);
+    if (acet || ibu) {
+      row.insertCell().textContent = acet ? acetaminophen + " mg" : "—";
+      row.insertCell().textContent = ibu ? ibuprofen + " mg" : "—";
+    } else {
+      const none = row.insertCell();
+      none.colSpan = 2;
+      none.textContent = "None";
+    }
+    return row;
+  }));
+}
+
+form.addEventListener("input", event => {
+  if ([kgInput, poundsInput, ouncesInput].includes(event.target)) syncWeight(event.target);
+  render();
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  render();
+});
+form.addEventListener("reset", event => {
+  event.preventDefault();
+  for (const field of [kgInput, poundsInput, ouncesInput]) field.value = "";
+  byId("round").checked = false;
+  byId("higher-cap").checked = false;
+  weight = NaN;
+  render();
+  kgInput.focus();
+});
+</script>
+</body>
+</html>
