@@ -133,7 +133,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <p class="hint" id="schedule-instructions">Use only as needed. Start the schedule with the first dose. Include any doses already given when checking the 24-hour limits.</p>
 <p class="hint" id="schedule-limit" hidden>The example schedule exceeds a 24-hour limit at this weight and rounding setting.</p>
 <div class="table-scroll" id="schedule-view"><table class="schedule">
-<thead><tr><th scope="col">Time</th><th scope="col" id="acetaminophen-column">Acetaminophen</th><th scope="col" id="ibuprofen-column">Ibuprofen</th></tr></thead>
+<thead><tr><th scope="col">Time</th><th scope="col" id="acetaminophen-column">Acetaminophen (Tylenol®)</th><th scope="col" id="ibuprofen-column">Ibuprofen (Motrin®, Advil®)</th></tr></thead>
 <tbody id="schedule"></tbody>
 </table></div>
 </div>
@@ -145,7 +145,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <ul id="cautions">
 <li>Check the product concentration before measuring a liquid dose.</li>
 <li>Count acetaminophen in combination products.</li>
-<li>Seek clinician guidance before giving ibuprofen to a child under 6 months or with dehydration, kidney disease, NSAID allergy, or active gastrointestinal bleeding.</li>
+<li>Ask a doctor before giving ibuprofen to a child under 6 months or with dehydration, kidney disease, NSAID allergy, or active gastrointestinal bleeding.</li>
 <li>Do NOT use ibuprofen if a child has chicken pox.</li>
 <li>Do not use ibuprofen if a child has had a recent concussion or head injury unless the clinician who assessed the injury says it is safe.</li>
 </ul>
@@ -158,7 +158,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <li>They have not improved within 48 hours.</li>
 </ul></section>
 <p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a> · <a href="https://sante.quebec/en/health-advice/chickenpox/">Santé Québec chickenpox guidance</a> · <a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00238">Health Canada safety review</a> · <a href="https://www.medlineplus.gov/ency/patientinstructions/000125.htm">Pediatric concussion discharge advice</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=abk9930">Alberta Health Services dehydration guidance</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zx4690">Alberta Health Services fever follow-up</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T02:54:32.806Z">Dec 11, 2026, 7:54 p.m. Mountain time</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T03:00:17.138Z">Dec 11, 2026, 8:00 p.m. Mountain time</time></p>
 </footer>
 </main>
 </div>
@@ -347,8 +347,12 @@ function buildRichText() {
   const results = byId("results").cloneNode(true);
   const note = clinicianNote();
   if (note) results.querySelector("#schedule-title").before(paragraph("p", note));
+  const divider = document.createElement("hr");
+  divider.setAttribute("color", "#000000");
+  divider.setAttribute("size", "1");
+  divider.style.cssText = "border:0;border-top:1px solid #000;margin:12px 0";
   report.append(paragraph("h2", "Pediatric pain medication doses"), paragraph("p", weightSummary()),
-    results, byId("cautions-title").parentElement.cloneNode(true));
+    results, divider, byId("cautions-title").parentElement.cloneNode(true));
   for (const node of report.querySelectorAll("[hidden]")) node.remove();
   for (const node of report.querySelectorAll("[id], [aria-labelledby]")) {
     node.removeAttribute("id");
