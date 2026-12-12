@@ -104,6 +104,11 @@ h3 {font-size:1rem;margin-bottom:6px}
 <div><label for="lb">Pounds (lb)</label><input id="lb" type="number" min="0" step="1" inputmode="numeric"></div>
 <div><label for="oz">Ounces (oz)</label><input id="oz" type="number" min="0" max="15" step="1" inputmode="numeric"></div>
 </div>
+<fieldset>
+<legend>Medicines to include</legend>
+<label class="choice"><input id="include-acetaminophen" type="checkbox" checked> Acetaminophen</label>
+<label class="choice"><input id="include-ibuprofen" type="checkbox" checked> Ibuprofen</label>
+</fieldset>
 <label class="choice"><input id="round" type="checkbox"> Round to the nearest 5 mg</label>
 <label class="choice"><input id="higher-cap" type="checkbox"> Clinician-directed adolescent dosing (ibuprofen cap 800 mg)</label>
 <p class="hint">The default ibuprofen cap for pediatric pain is 400 mg. Use the higher cap only under a clinician’s specific dosing instructions.</p>
@@ -111,21 +116,24 @@ h3 {font-size:1rem;margin-bottom:6px}
 <p id="error" role="status" hidden></p>
 </form>
 <section class="card" aria-labelledby="result-title">
-<h2 id="result-title">Results</h2>
+<div class="results-heading"><h2 id="result-title">Results</h2><button id="copy" type="button" disabled>Copy results</button></div>
+<p id="copy-status" class="hint" role="status"></p>
 <div aria-live="polite">
 <p id="empty" class="hint">Enter a weight to calculate the doses.</p>
 <div id="results" hidden>
-<dl>
+<dl id="acetaminophen-results">
 <dt>Dose of acetaminophen every 4 hours as needed</dt><dd class="dose" id="acetaminophen"></dd>
 <dt>Acetaminophen limit in 24 hours</dt><dd class="hint dose-limit" id="acetaminophen-limit"></dd>
+</dl>
+<dl id="ibuprofen-results">
 <dt>Dose of ibuprofen every 6 hours as needed</dt><dd class="dose" id="ibuprofen"></dd>
 <dt>Ibuprofen limit in 24 hours</dt><dd class="hint dose-limit" id="ibuprofen-limit"></dd>
 </dl>
-<h3>First 12 hours when using both medicines</h3>
-<p class="hint">Use only as needed, counting from the first dose of both medicines. Include any doses already given when checking the 24-hour limits.</p>
+<h3 id="schedule-title">First 12 hours when using both medicines</h3>
+<p class="hint" id="schedule-instructions">Use only as needed. Start the schedule with the first dose. Include any doses already given when checking the 24-hour limits.</p>
 <p class="hint" id="schedule-limit" hidden>The example schedule exceeds a 24-hour limit at this weight and rounding setting.</p>
 <div class="table-scroll" id="schedule-view"><table class="schedule">
-<thead><tr><th scope="col">Time</th><th scope="col">Acetaminophen</th><th scope="col">Ibuprofen</th></tr></thead>
+<thead><tr><th scope="col">Time</th><th scope="col" id="acetaminophen-column">Acetaminophen</th><th scope="col" id="ibuprofen-column">Ibuprofen</th></tr></thead>
 <tbody id="schedule"></tbody>
 </table></div>
 </div>
@@ -133,9 +141,16 @@ h3 {font-size:1rem;margin-bottom:6px}
 </section>
 </div>
 <footer>
-<p>Check the product concentration before measuring a liquid dose. Count acetaminophen in combination products. Seek clinician guidance before giving ibuprofen to a child under 6 months or with dehydration, kidney disease, NSAID allergy, or active gastrointestinal bleeding.</p>
-<p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T02:36:16.338Z">Dec 11, 2026, 7:36 p.m. Mountain time</time></p>
+<section aria-labelledby="cautions-title"><h2 id="cautions-title">Cautions</h2>
+<ul id="cautions">
+<li>Check the product concentration before measuring a liquid dose.</li>
+<li>Count acetaminophen in combination products.</li>
+<li>Seek clinician guidance before giving ibuprofen to a child under 6 months or with dehydration, kidney disease, NSAID allergy, or active gastrointestinal bleeding.</li>
+<li>Do NOT use ibuprofen if a child has chicken pox.</li>
+<li>Do not use ibuprofen if a child has had a recent concussion or head injury unless the clinician who assessed the injury says it is safe.</li>
+</ul></section>
+<p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a> · <a href="https://sante.quebec/en/health-advice/chickenpox/">Santé Québec chickenpox guidance</a> · <a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00238">Health Canada safety review</a> · <a href="https://www.medlineplus.gov/ency/patientinstructions/000125.htm">Pediatric concussion discharge advice</a></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T02:43:45.598Z">Dec 11, 2026, 7:43 p.m. Mountain time</time></p>
 </footer>
 </main>
 </div>
@@ -146,6 +161,10 @@ const form = byId("calculator");
 const kgInput = byId("kg");
 const poundsInput = byId("lb");
 const ouncesInput = byId("oz");
+const includeAcetaminophen = byId("include-acetaminophen");
+const includeIbuprofen = byId("include-ibuprofen");
+const copyButton = byId("copy");
+const copyStatus = byId("copy-status");
 const kgPerOunce = 0.45359237 / 16;
 const schedule = [
   [0, true, true],
@@ -199,32 +218,50 @@ function render() {
   const invalidWeight = [kgInput, poundsInput, ouncesInput].some(field => !field.validity.valid);
   const validWeight = !invalidWeight && Number.isFinite(weight) && weight > 0;
   const doses = validWeight ? calculateDoses(weight, byId("round").checked ? 5 : 1, byId("higher-cap").checked) : null;
-  const validDose = doses && doses.acetaminophen > 0 && doses.ibuprofen > 0;
+  const showAcetaminophen = includeAcetaminophen.checked;
+  const showIbuprofen = includeIbuprofen.checked;
+  const both = showAcetaminophen && showIbuprofen;
+  const anyMedicine = showAcetaminophen || showIbuprofen;
+  const validDose = Boolean(doses && anyMedicine &&
+    (!showAcetaminophen || doses.acetaminophen > 0) && (!showIbuprofen || doses.ibuprofen > 0));
+  copyStatus.textContent = "";
+  copyButton.disabled = !validDose;
+  byId("empty").textContent = anyMedicine
+    ? "Enter a weight to calculate the doses."
+    : "Select at least one medicine to calculate a dose.";
   const error = byId("error");
   error.textContent = invalidWeight ? "Use a non-negative weight and a whole number from 0 to 15 for ounces."
-    : validWeight && !validDose ? "This weight is too low for a nonzero dose at the selected rounding increment." : "";
+    : validWeight && anyMedicine && !validDose ? "This weight is too low for a nonzero dose at the selected rounding increment." : "";
   error.hidden = !error.textContent;
   byId("results").hidden = !validDose;
   byId("empty").hidden = Boolean(validDose);
   if (!validDose) return;
   const {acetaminophen, ibuprofen, acetaminophenDaily, ibuprofenDaily} = doses;
+  byId("acetaminophen-results").hidden = !showAcetaminophen;
+  byId("ibuprofen-results").hidden = !showIbuprofen;
+  byId("acetaminophen-column").hidden = !showAcetaminophen;
+  byId("ibuprofen-column").hidden = !showIbuprofen;
+  byId("schedule-title").textContent = both ? "First 12 hours when using both medicines" : "First 12 hours";
   byId("acetaminophen").textContent = acetaminophen + " mg";
   byId("ibuprofen").textContent = ibuprofen + " mg";
   byId("acetaminophen-limit").textContent = doseLimit(acetaminophen, acetaminophenDaily, 5);
   byId("ibuprofen-limit").textContent = doseLimit(ibuprofen, ibuprofenDaily, 4);
-  const fitsDailyLimits = 4 * acetaminophen <= acetaminophenDaily && 3 * ibuprofen <= ibuprofenDaily;
+  const fitsDailyLimits = (!showAcetaminophen || 4 * acetaminophen <= acetaminophenDaily) &&
+    (!showIbuprofen || 3 * ibuprofen <= ibuprofenDaily);
   byId("schedule-view").hidden = !fitsDailyLimits;
   byId("schedule-limit").hidden = fitsDailyLimits;
   if (!fitsDailyLimits) return;
-  byId("schedule").replaceChildren(...schedule.map(([hour, acet, ibu]) => {
+  const scheduleRows = schedule.filter(([, acet, ibu]) => both ||
+    (showAcetaminophen && acet) || (showIbuprofen && ibu));
+  byId("schedule").replaceChildren(...scheduleRows.map(([hour, acet, ibu]) => {
     const row = document.createElement("tr");
     const time = document.createElement("th");
     time.scope = "row";
     time.textContent = hour + (hour === 0 ? " (start)" : " hours");
     row.append(time);
     if (acet || ibu) {
-      row.insertCell().textContent = acet ? acetaminophen + " mg" : "—";
-      row.insertCell().textContent = ibu ? ibuprofen + " mg" : "—";
+      if (showAcetaminophen) row.insertCell().textContent = acet ? acetaminophen + " mg" : "—";
+      if (showIbuprofen) row.insertCell().textContent = ibu ? ibuprofen + " mg" : "—";
     } else {
       const none = row.insertCell();
       none.colSpan = 2;
@@ -247,9 +284,56 @@ form.addEventListener("reset", event => {
   for (const field of [kgInput, poundsInput, ouncesInput]) field.value = "";
   byId("round").checked = false;
   byId("higher-cap").checked = false;
+  includeAcetaminophen.checked = true;
+  includeIbuprofen.checked = true;
   weight = NaN;
   render();
   kgInput.focus();
+});
+function buildCopyText() {
+  const [lb, oz] = weightToImperial(weight);
+  const lines = ["Pediatric pain medication doses", "Weight: " + Number(weight.toFixed(4)) + " kg (" + lb + " lb " + oz + " oz)"];
+  for (const id of ["acetaminophen-results", "ibuprofen-results"]) {
+    const group = byId(id);
+    if (group.hidden) continue;
+    const [doseLabel, dose, limitLabel, limit] = group.children;
+    lines.push("", doseLabel.textContent + ": " + dose.textContent,
+      limitLabel.textContent + ": " + limit.textContent);
+  }
+  if (includeIbuprofen.checked && byId("higher-cap").checked) {
+    lines.push("The 800 mg ibuprofen cap is for a clinician-directed adolescent regimen.");
+  }
+  lines.push("", byId("schedule-title").textContent, byId("schedule-instructions").textContent);
+  if (byId("schedule-view").hidden) {
+    lines.push(byId("schedule-limit").textContent);
+  } else {
+    const table = byId("schedule-view").querySelector("table");
+    for (const row of table.rows) {
+      lines.push([...row.cells].filter(cell => !cell.hidden).map(cell => cell.textContent).join("\t"));
+    }
+  }
+  lines.push("", "Cautions", ...[...byId("cautions").querySelectorAll("li")].map(item => "• " + item.textContent));
+  return lines.join("\n");
+}
+
+copyButton.addEventListener("click", async () => {
+  const result = buildCopyText();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(result);
+    copied = true;
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = result;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand("copy"); }
+    catch { /* Clipboard access can be blocked by the browser. */ }
+    finally { field.remove(); copyButton.focus(); }
+  }
+  copyStatus.textContent = copied ? "Results copied." : "Clipboard access was blocked.";
 });
 </script>
 </body>
