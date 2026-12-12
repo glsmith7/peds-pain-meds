@@ -159,7 +159,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <li>They have not improved within 48 hours.</li>
 </ul></section>
 <p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a> · <a href="https://sante.quebec/en/health-advice/chickenpox/">Santé Québec chickenpox guidance</a> · <a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00238">Health Canada safety review</a> · <a href="https://www.medlineplus.gov/ency/patientinstructions/000125.htm">Pediatric concussion discharge advice</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=abk9930">Alberta Health Services dehydration guidance</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zx4690">Alberta Health Services fever follow-up</a> · <a href="https://myhealth.alberta.ca/Health/healthy-living/pages/conditions.aspx?hwid=sta123355">Aspirin and Reye syndrome</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T03:03:28.572Z">Dec 11, 2026, 8:03 p.m. Mountain time</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T03:07:59.890Z">Dec 11, 2026, 8:07 p.m. Mountain time</time></p>
 </footer>
 </main>
 </div>
@@ -312,6 +312,14 @@ function clinicianNote() {
     : "";
 }
 
+function alignTextRows(rows) {
+  const widths = rows[0].map((_, column) =>
+    Math.max(...rows.map(row => (row[column] ?? "").length)));
+  return rows.map(row => row.map((value, column) =>
+    column === row.length - 1 ? value : value.padEnd(widths[column])
+  ).join("  "));
+}
+
 function buildCopyText() {
   const lines = ["Pediatric pain and fever medication doses", weightSummary()];
   for (const id of ["acetaminophen-results", "ibuprofen-results"]) {
@@ -328,9 +336,9 @@ function buildCopyText() {
     lines.push(byId("schedule-limit").textContent);
   } else {
     const table = byId("schedule-view").querySelector("table");
-    for (const row of table.rows) {
-      lines.push([...row.cells].filter(cell => !cell.hidden).map(cell => cell.textContent).join("\t"));
-    }
+    const rows = [...table.rows].map(row =>
+      [...row.cells].filter(cell => !cell.hidden).map(cell => cell.textContent.trim()));
+    lines.push(...alignTextRows(rows));
   }
   const bullets = id => [...byId(id).querySelectorAll("li")].map(item => "• " + item.textContent);
   lines.push("", "Cautions", ...bullets("cautions"), "", byId("recheck-title").textContent, ...bullets("recheck-signs"));
