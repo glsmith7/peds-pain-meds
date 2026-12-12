@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Pediatric pain medication doses</title>
+<title>Pediatric pain and fever medication doses</title>
 <style>
 :root {color-scheme:light; font: 17px/1.5 system-ui,sans-serif; background:#eef3f5; color:#16303a}
 * {box-sizing:border-box}
@@ -78,7 +78,7 @@ a {color:#075e59}
 .schedule tbody th {white-space:nowrap}
 h3 {font-size:1rem;margin-bottom:6px}
 </style>
-<script defer src="../common-calc-files/v1/navigation.js?v=peds-pain-meds"></script>
+<script defer src="../common-calc-files/v1/navigation.js?v=peds-pain-fever"></script>
 </head>
 <body>
 <div class="calculator-shell">
@@ -89,12 +89,12 @@ h3 {font-size:1rem;margin-bottom:6px}
 <li><a href="https://glsmith7.github.io/HbA1c-interpretation/">HbA1c interpretation</a></li>
 <li><a href="https://glsmith7.github.io/eds/">hEDS criteria</a></li>
 <li><a href="https://glsmith7.github.io/kfre/">Kidney failure risk</a></li>
-<li><a href="https://glsmith7.github.io/peds-pain-meds/" aria-current="page">Pediatric pain medication doses</a></li>
+<li><a href="https://glsmith7.github.io/peds-pain-meds/" aria-current="page">Pediatric pain and fever medication doses</a></li>
 <li><a href="https://glsmith7.github.io/preg-calc/">Pregnancy dating</a></li>
 <li><a href="https://glsmith7.github.io/pots/">Serial blood pressure and heart rate tabulation.</a></li>
 </ul></nav>
 <main>
-<header><h1>Pediatric pain medication doses</h1><p>Weight-based oral acetaminophen and ibuprofen doses for children aged 6 months and older.</p></header>
+<header><h1>Pediatric pain and fever medication doses</h1><p>Weight-based oral acetaminophen and ibuprofen doses for children aged 6 months and older.</p></header>
 <div class="layout">
 <form class="card" id="calculator" autocomplete="off">
 <h2>Weight</h2>
@@ -111,7 +111,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 </fieldset>
 <label class="choice"><input id="round" type="checkbox"> Round to the nearest 5 mg</label>
 <label class="choice"><input id="higher-cap" type="checkbox"> Clinician-directed adolescent dosing (ibuprofen cap 800 mg)</label>
-<p class="hint">The default ibuprofen cap for pediatric pain is 400 mg. Use the higher cap only under a clinician’s specific dosing instructions.</p>
+<p class="hint">The default ibuprofen cap for pediatric pain and fever is 400 mg. Use the higher cap only under a clinician’s specific dosing instructions.</p>
 <div class="actions"><button type="submit">Calculate</button><button type="reset">Clear</button></div>
 <p id="error" role="status" hidden></p>
 </form>
@@ -158,7 +158,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <li>They have not improved within 48 hours.</li>
 </ul></section>
 <p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a> · <a href="https://sante.quebec/en/health-advice/chickenpox/">Santé Québec chickenpox guidance</a> · <a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00238">Health Canada safety review</a> · <a href="https://www.medlineplus.gov/ency/patientinstructions/000125.htm">Pediatric concussion discharge advice</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=abk9930">Alberta Health Services dehydration guidance</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zx4690">Alberta Health Services fever follow-up</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T03:00:17.138Z">Dec 11, 2026, 8:00 p.m. Mountain time</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T03:01:02.029Z">Dec 11, 2026, 8:01 p.m. Mountain time</time></p>
 </footer>
 </main>
 </div>
@@ -312,7 +312,7 @@ function clinicianNote() {
 }
 
 function buildCopyText() {
-  const lines = ["Pediatric pain medication doses", weightSummary()];
+  const lines = ["Pediatric pain and fever medication doses", weightSummary()];
   for (const id of ["acetaminophen-results", "ibuprofen-results"]) {
     const group = byId(id);
     if (group.hidden) continue;
@@ -351,7 +351,7 @@ function buildRichText() {
   divider.setAttribute("color", "#000000");
   divider.setAttribute("size", "1");
   divider.style.cssText = "border:0;border-top:1px solid #000;margin:12px 0";
-  report.append(paragraph("h2", "Pediatric pain medication doses"), paragraph("p", weightSummary()),
+  report.append(paragraph("h2", "Pediatric pain and fever medication doses"), paragraph("p", weightSummary()),
     results, divider, byId("cautions-title").parentElement.cloneNode(true));
   for (const node of report.querySelectorAll("[hidden]")) node.remove();
   for (const node of report.querySelectorAll("[id], [aria-labelledby]")) {
