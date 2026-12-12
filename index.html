@@ -116,7 +116,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <p id="error" role="status" hidden></p>
 </form>
 <section class="card" aria-labelledby="result-title">
-<div class="results-heading"><h2 id="result-title">Results</h2><button id="copy" type="button" disabled>Copy results</button></div>
+<div class="results-heading"><h2 id="result-title">Results</h2><button id="copy-rich" type="button" disabled>Copy rich text</button><button id="copy-text" type="button" disabled>Text only</button></div>
 <p id="copy-status" class="hint" role="status"></p>
 <div aria-live="polite">
 <p id="empty" class="hint">Enter a weight to calculate the doses.</p>
@@ -158,7 +158,7 @@ h3 {font-size:1rem;margin-bottom:6px}
 <li>They have not improved within 48 hours.</li>
 </ul></section>
 <p>Sources · <a href="https://cps.ca/en/documents/position/pain-assessment-and-management">Canadian Paediatric Society</a> · <a href="https://emsj.ca/wp-content/uploads/2021/10/Peds-pain-SOP-and-IN-Fentanyl-.pdf#page=3">Acetaminophen dose and daily limit</a> · <a href="https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped">IWK ibuprofen dosing</a> · <a href="https://healthproviders.sharedhealthmb.ca/download/573/m-medications/26389/m02-2-ibuprofen-advil-motrin.pdf">Manitoba adult/adolescent protocol</a> · <a href="https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html">Health Canada acetaminophen guidance</a> · <a href="https://sante.quebec/en/health-advice/chickenpox/">Santé Québec chickenpox guidance</a> · <a href="https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00238">Health Canada safety review</a> · <a href="https://www.medlineplus.gov/ency/patientinstructions/000125.htm">Pediatric concussion discharge advice</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=abk9930">Alberta Health Services dehydration guidance</a> · <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zx4690">Alberta Health Services fever follow-up</a></p>
-<p class="last-updated">Last updated <time datetime="2026-12-12T02:53:15.720Z">Dec 11, 2026, 7:53 p.m. Mountain time</time></p>
+<p class="last-updated">Last updated <time datetime="2026-12-12T02:54:32.806Z">Dec 11, 2026, 7:54 p.m. Mountain time</time></p>
 </footer>
 </main>
 </div>
@@ -171,7 +171,8 @@ const poundsInput = byId("lb");
 const ouncesInput = byId("oz");
 const includeAcetaminophen = byId("include-acetaminophen");
 const includeIbuprofen = byId("include-ibuprofen");
-const copyButton = byId("copy");
+const copyRich = byId("copy-rich");
+const copyPlain = byId("copy-text");
 const copyStatus = byId("copy-status");
 const kgPerOunce = 0.45359237 / 16;
 const schedule = [
@@ -233,7 +234,8 @@ function render() {
   const validDose = Boolean(doses && anyMedicine &&
     (!showAcetaminophen || doses.acetaminophen > 0) && (!showIbuprofen || doses.ibuprofen > 0));
   copyStatus.textContent = "";
-  copyButton.disabled = !validDose;
+  copyRich.disabled = !validDose;
+  copyPlain.disabled = !validDose;
   byId("empty").textContent = anyMedicine
     ? "Enter a weight to calculate the doses."
     : "Select at least one medicine to calculate a dose.";
@@ -298,9 +300,19 @@ form.addEventListener("reset", event => {
   render();
   kgInput.focus();
 });
-function buildCopyText() {
+function weightSummary() {
   const [lb, oz] = weightToImperial(weight);
-  const lines = ["Pediatric pain medication doses", "Weight: " + Number(weight.toFixed(4)) + " kg (" + lb + " lb " + oz + " oz)"];
+  return "Weight: " + Number(weight.toFixed(4)) + " kg (" + lb + " lb " + oz + " oz)";
+}
+
+function clinicianNote() {
+  return includeIbuprofen.checked && byId("higher-cap").checked
+    ? "The 800 mg ibuprofen cap is for a clinician-directed adolescent regimen."
+    : "";
+}
+
+function buildCopyText() {
+  const lines = ["Pediatric pain medication doses", weightSummary()];
   for (const id of ["acetaminophen-results", "ibuprofen-results"]) {
     const group = byId(id);
     if (group.hidden) continue;
@@ -308,9 +320,8 @@ function buildCopyText() {
     lines.push("", doseLabel.textContent + ": " + dose.textContent,
       limitLabel.textContent + ": " + limit.textContent);
   }
-  if (includeIbuprofen.checked && byId("higher-cap").checked) {
-    lines.push("The 800 mg ibuprofen cap is for a clinician-directed adolescent regimen.");
-  }
+  const note = clinicianNote();
+  if (note) lines.push(note);
   lines.push("", byId("schedule-title").textContent, byId("schedule-instructions").textContent);
   if (byId("schedule-view").hidden) {
     lines.push(byId("schedule-limit").textContent);
@@ -325,25 +336,82 @@ function buildCopyText() {
   return lines.join("\n");
 }
 
-copyButton.addEventListener("click", async () => {
-  const result = buildCopyText();
-  let copied = false;
+function buildRichText() {
+  const report = document.createElement("div");
+  report.style.cssText = "font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#16303a";
+  const paragraph = (tag, text) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  };
+  const results = byId("results").cloneNode(true);
+  const note = clinicianNote();
+  if (note) results.querySelector("#schedule-title").before(paragraph("p", note));
+  report.append(paragraph("h2", "Pediatric pain medication doses"), paragraph("p", weightSummary()),
+    results, byId("cautions-title").parentElement.cloneNode(true));
+  for (const node of report.querySelectorAll("[hidden]")) node.remove();
+  for (const node of report.querySelectorAll("[id], [aria-labelledby]")) {
+    node.removeAttribute("id");
+    node.removeAttribute("aria-labelledby");
+  }
+  for (const heading of report.querySelectorAll("h2,h3")) {
+    heading.style.cssText = "color:#075e59;margin:12px 0 4px;font-weight:bold;font-size:13pt";
+  }
+  for (const dose of report.querySelectorAll(".dose")) {
+    dose.style.cssText = "color:#075e59;font-weight:bold;font-size:13pt";
+  }
+  for (const table of report.querySelectorAll("table")) table.style.cssText = "border-collapse:collapse";
+  for (const cell of report.querySelectorAll("th,td")) {
+    cell.style.cssText = "padding:5px 8px;border:1px solid #aabfc1;text-align:left";
+    if (cell.closest("thead")) cell.style.backgroundColor = "#eef6f6";
+  }
+  return report.outerHTML;
+}
+
+function copyWithSelection(plain, rich, button) {
+  const field = document.createElement("textarea");
+  field.value = plain;
+  field.style.cssText = "position:fixed;opacity:0";
+  document.body.append(field);
+  field.select();
+  function setFormats(event) {
+    if (!event.clipboardData) return;
+    event.clipboardData.setData("text/plain", plain);
+    if (rich) event.clipboardData.setData("text/html", rich);
+    event.preventDefault();
+  }
+  document.addEventListener("copy", setFormats);
+  try { return document.execCommand("copy"); }
+  catch { return false; }
+  finally {
+    document.removeEventListener("copy", setFormats);
+    field.remove();
+    button.focus();
+  }
+}
+
+async function copyResults(richText, button) {
+  const plain = buildCopyText();
+  const rich = richText ? buildRichText() : "";
+  let copied = true;
   try {
-    await navigator.clipboard.writeText(result);
-    copied = true;
+    if (rich) {
+      const item = new ClipboardItem({
+        "text/html": new Blob([rich], {type: "text/html"}),
+        "text/plain": new Blob([plain], {type: "text/plain"})
+      });
+      await navigator.clipboard.write([item]);
+    } else {
+      await navigator.clipboard.writeText(plain);
+    }
   } catch {
-    const field = document.createElement("textarea");
-    field.value = result;
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.append(field);
-    field.select();
-    try { copied = document.execCommand("copy"); }
-    catch { /* Clipboard access can be blocked by the browser. */ }
-    finally { field.remove(); copyButton.focus(); }
+    copied = copyWithSelection(plain, rich, button);
   }
   copyStatus.textContent = copied ? "Results copied." : "Clipboard access was blocked.";
-});
+}
+
+copyRich.addEventListener("click", () => copyResults(true, copyRich));
+copyPlain.addEventListener("click", () => copyResults(false, copyPlain));
 </script>
 </body>
 </html>
